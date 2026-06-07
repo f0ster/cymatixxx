@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='8' r='7' fill='%233fbf8a'/></svg>" />
+    <title>cymatixxx — strudel-driven reactive visuals</title>
+  </head>
+  <body>
+    <div id="gl"></div>
+    <button id="toggle-ui" title="show/hide UI (esc)">◳</button>
+    <div id="panel">
+      <details id="editor-section" class="section" open>
+        <summary>pattern (strudel)</summary>
+        <div id="editor"></div>
+      </details>
+      <div id="controls">
+        <button id="play">▶ play</button>
+        <button id="stop">■ stop</button>
+        <button id="record">● rec</button>
+        <select id="resolution" title="render resolution (view + export)">
+          <option value="fit">fit window</option>
+          <option value="1280x720">720p</option>
+          <option value="1920x1080">1080p</option>
+          <option value="2560x1440">1440p</option>
+          <option value="3840x2160">4K</option>
+          <option value="1080x1920">9:16 reels/tiktok (1080×1920)</option>
+          <option value="2160x3840">9:16 4K (2160×3840)</option>
+          <option value="1080x1350">4:5 insta (1080×1350)</option>
+          <option value="1080x1080">1:1 square (1080×1080)</option>
+        </select>
+        <button id="dump">bus → console</button>
+        <label><input type="checkbox" id="osc-log" /> OSC</label>
+      </div>
+      <details id="shader-section" class="section">
+        <summary>scene shader (live editable)</summary>
+        <div id="shader-controls">
+          <select id="shader-preset"></select>
+          <button id="shader-apply">apply (ctrl+enter)</button>
+        </div>
+        <textarea id="shader-code" spellcheck="false"></textarea>
+        <pre id="shader-error" hidden></pre>
+      </details>
+      <pre id="status">idle — press play (audio needs a gesture)</pre>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
